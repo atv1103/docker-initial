@@ -1,0 +1,10 @@
+version: "3.8"
+
+services:
+  node-init:
+    build: .
+    volumes:
+      - ./:/app
+    command: > 
+      sh -c "npm init -y 
+      && node -e 'let p=require(\"./package.json\"); p.description=\"\"; require(\"fs\").writeFileSync(\"package.json\", JSON.stringify(p, null, 2))'"
